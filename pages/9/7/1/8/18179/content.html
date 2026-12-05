@@ -10,11 +10,22 @@
   <meta name="robots" content="index,follow" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <link href="/stylesheets/instiki.css?1660229990" media="all" rel="stylesheet" type="text/css" />
+  <link rel="preload" as="style" href="/stylesheets/instiki.css?1676280126" />
+  <link rel="preload" as="style" href="/stylesheets/mathematics.css?1660229990" />
+  <link rel="preload" as="style" href="/stylesheets/syntax.css?1660229990" />
+  <link rel="preload" as="style" href="/stylesheets/nlab.css?1676280126" />
+  <link rel="preload" as="script" href="/javascripts/prototype.js?1660229990" />
+  <link rel="preload" as="script" href="/javascripts/effects.js?1660229990" />
+  <link rel="preload" as="script" href="/javascripts/dragdrop.js?1660229990" />
+  <link rel="preload" as="script" href="/javascripts/controls.js?1660229990" />
+  <link rel="preload" as="script" href="/javascripts/application.js?1660229990" />
+  <link rel="preload" as="script" href="/javascripts/page_helper.js?1660229990" />
+  <link rel="preload" as="script" href="/javascripts/thm_numbering.js?1660229990" />
+
+  <link href="/stylesheets/instiki.css?1676280126" media="all" rel="stylesheet" type="text/css" />
   <link href="/stylesheets/mathematics.css?1660229990" media="all" rel="stylesheet" type="text/css" />
   <link href="/stylesheets/syntax.css?1660229990" media="all" rel="stylesheet" type="text/css" />
-  <link href="/stylesheets/nlab.css?1660229990" media="all" rel="stylesheet" type="text/css" />
-  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css"/>
+  <link href="/stylesheets/nlab.css?1676280126" media="all" rel="stylesheet" type="text/css" />
 
   <style type="text/css">
     h1#pageName, div.info, .newWikiWord a, a.existingWikiWord, .newWikiWord a:hover, [actiontype="toggle"]:hover, #TextileHelp h3 {
@@ -241,7 +252,7 @@ margin-left: 0em;
       if (mathml_unsupported) {
         // MathML does not seem to be supported...
         var s = document.createElement('script');
-        s.src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=MML_HTMLorMML-full";
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=MML_HTMLorMML-full";
         document.querySelector('head').appendChild(s);
       } else {
         document.head.insertAdjacentHTML("beforeend", '<style>svg[viewBox] {max-width: 100%}</style>');
@@ -283,7 +294,7 @@ margin-left: 0em;
     <a href="/nlab/show/HomePage" accesskey="H" title="Home page">Home Page</a> |
     <a href="/nlab/all_pages" accesskey="A" title="List of all pages">All Pages</a> |
     <a href="/nlab/latest_revisions" accesskey="U" title="Latest edits and page creations">Latest Revisions</a> |
-    <a href="https://nforum.ncatlab.org/discussion/7717/#Item_1" title="Discuss this page in its dedicated thread on the nForum" style="color: black">Discuss this page</a> |
+    <a href="/nlab/discuss/order+topology" rel="nofollow" style="color: black" title="Discuss this page in its dedicated topic on the nForum">Discuss this page</a> |
 <form accept-charset="utf-8" action="/nlab/search" id="navigationSearchForm" method="get">      <fieldset class="search"><input type="text" id="searchField" name="query" value="Search"
              style="display:inline-block; float: left;"
              onfocus="this.value == 'Search' ? this.value = '' : true"
@@ -785,33 +796,60 @@ margin-left: 0em;
 
 <h2 id="definition">Definition</h2>
 
-<p>Given a <a class="existingWikiWord" href="/nlab/show/linearly+ordered+set">linearly ordered set</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">(</mo><mi>S</mi><mo>,</mo><mo>&lt;</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(S, \lt)</annotation></semantics></math>, its <strong>order topology</strong> is the <a class="existingWikiWord" href="/nlab/show/topological+structure">topology</a> on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math> generated from the <a class="existingWikiWord" href="/nlab/show/subbase+of+a+topology">sub-basis</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>β</mi><mo>⊂</mo><mi>P</mi><mo stretchy="false">(</mo><mi>S</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\beta \subset P(S)</annotation></semantics></math></p>
-<div class="maruku-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="maruku-mathml"><semantics><mrow><mi>β</mi><mo>≔</mo><msub><mrow><mo>{</mo><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mn>∞</mn><mo stretchy="false">)</mo><mo>,</mo><mo stretchy="false">(</mo><mo lspace="verythinmathspace" rspace="0em">−</mo><mn>∞</mn><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>}</mo></mrow> <mrow><mi>a</mi><mo>∈</mo><mi>S</mi></mrow></msub><mspace width="thinmathspace"></mspace><mo>.</mo></mrow><annotation encoding="application/x-tex">
-  \beta 
-    \coloneqq
-  \left\{
-    (a,\infty),
-    (-\infty,a)
-  \right\}_{a \in S}
-  \,.
+<p>Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">(</mo><mi>A</mi><mo>,</mo><mo>≤</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(A,\leq)</annotation></semantics></math> be a <a class="existingWikiWord" href="/nlab/show/poset">partial ordering on a set</a> <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>. There are canonical <a class="existingWikiWord" href="/nlab/show/topological+structure">topologies</a> on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>:</p>
 
-</annotation></semantics></math></div>
-<p>whose elements are the “open half rays”</p>
-<div class="maruku-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="maruku-mathml"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mn>∞</mn><mo stretchy="false">)</mo><mo>≔</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>S</mi><mspace width="thinmathspace"></mspace><mo stretchy="false">|</mo><mspace width="thinmathspace"></mspace><mi>a</mi><mo>&lt;</mo><mi>s</mi><mo>}</mo></mrow><mphantom><mi>AAAA</mi></mphantom><mo stretchy="false">(</mo><mo lspace="verythinmathspace" rspace="0em">−</mo><mn>∞</mn><mo>,</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≔</mo><mrow><mo>{</mo><mi>s</mi><mo>∈</mo><mi>S</mi><mspace width="thinmathspace"></mspace><mo stretchy="false">|</mo><mspace width="thinmathspace"></mspace><mi>s</mi><mo>&lt;</mo><mi>a</mi><mo>}</mo></mrow><mspace width="thinmathspace"></mspace><mo>.</mo></mrow><annotation encoding="application/x-tex">
-  (a, \infty)
-  \coloneqq
-  \left\{
-    s \in S \,\vert\, a \lt s
-  \right\}
-    \phantom{AAAA}
-  (-\infty, a)
-  \coloneqq
-  \left\{
-    s \in S \,\vert\, s \lt a
-  \right\}
-  \,.
+<ul>
+<li>
+<p>The <strong>ordering topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the <a class="existingWikiWord" href="/nlab/show/base+of+a+topology">basis</a> of unbound and bound open intervals of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">[</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>c</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>a</mi><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mi>b</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">]a,b[\coloneqq\{c\in A|a\lt c\lt b\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+</li>
 
-</annotation></semantics></math></div>
+<li>
+<p>The <strong>closed ordering topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the <a class="existingWikiWord" href="/nlab/show/base+of+a+topology">basis</a> of unbound and bound closed intervals of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>c</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>a</mi><mo>≤</mo><mi>c</mi><mo>≤</mo><mi>b</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">[a,b]\coloneqq\{c\in A|a\leq c\leq b\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+</li>
+
+<li>
+<p>The <strong>right half-open ordering topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the basis of right half-open intervals, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">[</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>c</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>a</mi><mo>≤</mo><mi>c</mi><mo>&lt;</mo><mi>b</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">[a,b[\coloneqq\{c\in A|a\leq c\lt b\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+</li>
+
+<li>
+<p>The <strong>left half-open ordering topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the basis of left half-open intervals, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">]</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">]</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>c</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>a</mi><mo>&lt;</mo><mi>c</mi><mo>≤</mo><mi>b</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">]a,b]\coloneqq\{c\in A|a\lt c\leq b\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+</li>
+
+<li>
+<p>The <strong>right ordering topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the basis of principal right-unbound closed intervals, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">[</mo><mi>a</mi><mo>,</mo><mo>→</mo><mo stretchy="false">[</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>b</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>a</mi><mo>≤</mo><mi>b</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">[a,\to[\coloneqq\{b\in A|a\leq b\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.<br />Define a partial-ordering relation <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo>≤</mo></mrow><annotation encoding="application/x-tex">\leq</annotation></semantics></math> on an Alexandroff Kolmogoroff space <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> such that for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a, b</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>,</p>
+<div class="maruku-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" class="maruku-mathml"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi><mo>⇔</mo><mi>a</mi><mo>∈</mo><mover><mrow><mo stretchy="false">{</mo><mi>b</mi><mo stretchy="false">}</mo></mrow><mo>¯</mo></mover><mo>.</mo></mrow><annotation encoding="application/x-tex">a\leq b\Leftrightarrow a\in\overline{\{b\}}.</annotation></semantics></math></div>
+<p>Then, B and the right-ordering topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">(</mo><mi>B</mi><mo>,</mo><mo>≤</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(B,\leq)</annotation></semantics></math> coincide. This constitutes a <a class="existingWikiWord" href="/nlab/show/full+and+faithful+functor">full-and-faithful functor</a> from <a class="existingWikiWord" href="/nlab/show/Pos"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml">
+  <semantics>
+    <mrow>
+      <mstyle mathvariant="bold">
+        <mi>Pos</mi>
+      </mstyle>
+    </mrow>
+    <annotation encoding="application/x-tex">\mathbf{Pos}</annotation>
+  </semantics>
+</math></a>—the category of partial-orders and monotonic mappings—to <a class="existingWikiWord" href="/nlab/show/Top"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml">
+  <semantics>
+    <mrow>
+      <msub><mstyle mathvariant="bold"><mi>ATop</mi></mstyle> <mn>0</mn></msub>
+    </mrow>
+    <annotation encoding="application/x-tex">\mathbf{ATop}_0</annotation>
+  </semantics>
+</math></a>—the category of Alexandroff Kolmogoroff spaces and continuous mappings.</p>
+</li>
+
+<li>
+<p>The <strong>left ordering topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the basis of principal left-unbound closed intervals, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">[</mo><mo>←</mo><mo>,</mo><mi>a</mi><mo stretchy="false">[</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>b</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>b</mi><mo>≤</mo><mi>a</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">[\leftarrow,a[\coloneqq\{b\in A|b\leq a\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+</li>
+
+<li>
+<p>The <strong>upper topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the <a class="existingWikiWord" href="/nlab/show/base+of+a+topology">basis</a> of principal right-unbound open intervals of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">]</mo><mi>a</mi><mo>,</mo><mo>→</mo><mo stretchy="false">[</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>b</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">]a,\to[\coloneqq\{b\in A|a\lt b\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+</li>
+
+<li>
+<p>The <strong>lower topology on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></strong> is the topological structure on <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> generated from the <a class="existingWikiWord" href="/nlab/show/base+of+a+topology">basis</a> of principal left-unbound open intervals of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>, <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mo stretchy="false">]</mo><mo>←</mo><mo>,</mo><mi>a</mi><mo stretchy="false">[</mo><mo>≔</mo><mo stretchy="false">{</mo><mi>b</mi><mo>∈</mo><mi>A</mi><mo stretchy="false">|</mo><mi>b</mi><mo>&lt;</mo><mi>a</mi><mo stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">]\leftarrow,a[\coloneqq\{b\in A|b\lt a\}</annotation></semantics></math>, for all points <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math> of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="maruku-mathml"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math>.</p>
+</li>
+</ul>
+
 <h2 id="examples">Examples</h2>
 
 <ul>
@@ -841,14 +879,14 @@ margin-left: 0em;
 
 <div class="revisedby">
     <p>
-    Last revised on May  3, 2017 at 21:44:21.
+    Last revised on December  4, 2026 at 21:43:54.
     See the <a href="/nlab/history/order+topology" style="color: #005c19">history</a> of this page for a list of all contributions to it.
     </p>
 </div>
 
 <div class="navigation navfoot">
 
-  <a href="/nlab/edit/order+topology" accesskey="E" class="navlink" id="edit" rel="nofollow">Edit</a><a href="https://nforum.ncatlab.org/discussion/7717/#Item_1">Discuss</a><span class="backintime"><a href="/nlab/revision/order+topology/2" accesskey="B" class="navlinkbackintime" id="to_previous_revision" rel="nofollow">Previous revision</a></span><a href="/nlab/show/diff/order+topology" accesskey="C" class="navlink" id="see_changes" rel="nofollow">Changes from previous revision</a><a href="/nlab/history/order+topology" accesskey="S" class="navlink" id="history" rel="nofollow">History (2 revisions)</a>
+  <a href="/nlab/edit/order+topology" accesskey="E" class="navlink" id="edit" rel="nofollow">Edit</a><a href="/nlab/discuss/order+topology" rel="nofollow">Discuss</a><span class="backintime"><a href="/nlab/revision/order+topology/3" accesskey="B" class="navlinkbackintime" id="to_previous_revision" rel="nofollow">Previous revision</a></span><a href="/nlab/show/diff/order+topology" accesskey="C" class="navlink" id="see_changes" rel="nofollow">Changes from previous revision</a><a href="/nlab/history/order+topology" accesskey="S" class="navlink" id="history" rel="nofollow">History (3 revisions)</a>
   <a href="/nlab/show/order+topology/cite" style="color: black">Cite</a>
   <a href="/nlab/print/order+topology" accesskey="p" id="view_print" rel="nofollow">Print</a>
     <a href="/nlab/source/order+topology" id="view_source" rel="nofollow">Source</a>
